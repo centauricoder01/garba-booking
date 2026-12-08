@@ -1,69 +1,55 @@
-import Image from "next/image";
+import { ArrowRight, LayoutDashboard, Ticket } from "lucide-react";
+import Link from "next/link";
+import { BrandLogo, DancersArt, festivalDateRange } from "@/components/brand";
+import { FESTIVAL } from "@/lib/festival";
 
-export default function Home() {
+const portals = [
+  {
+    href: "/login",
+    icon: Ticket,
+    title: "Counter",
+    text: "Cashiers: take bookings and payments.",
+  },
+  {
+    href: "/admin/login",
+    icon: LayoutDashboard,
+    title: "Admin panel",
+    text: "Bookings, door list, takings and staff.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="festive-dots relative flex min-h-dvh flex-col overflow-hidden bg-linear-to-br from-brand-700 via-brand-800 to-brand-950 px-5 py-8 text-white sm:px-10">
+      <DancersArt className="absolute top-3 right-3 h-auto w-24 sm:w-32 xl:top-auto xl:right-10 xl:bottom-8 xl:w-[24rem]" />
+      <BrandLogo light subtitle="Staff portal" />
+
+      <div className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center py-12">
+        <p className="text-sm font-semibold tracking-widest text-amber-300 uppercase">{festivalDateRange()}</p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+          {FESTIVAL.name} {FESTIVAL.edition}
+        </h1>
+        <p className="mt-3 text-lg text-white/75">{FESTIVAL.venue} · Choose where you are signing in.</p>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {portals.map(({ href, icon: Icon, title, text }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group rounded-2xl bg-white p-6 text-stone-900 shadow-xl shadow-brand-950/30 transition hover:-translate-y-0.5"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <span className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                <Icon className="size-5" />
+              </span>
+              <span className="mt-5 flex items-center justify-between text-lg font-bold">
+                {title}
+                <ArrowRight className="size-5 text-stone-400 transition group-hover:translate-x-0.5 group-hover:text-brand-700" />
+              </span>
+              <span className="mt-1 block text-sm text-stone-500">{text}</span>
+            </Link>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
